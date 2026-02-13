@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For Dhriti 💘</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Georgia', serif;
+      text-align: center;
+      overflow-x: hidden;
+      background: #f5f5f5;
+    }
+
+    button {
+      padding: 12px 25px;
+      font-size: 18px;
+      border: none;
+      border-radius: 30px;
+      margin: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    /* --- Intro Section --- */
+    #intro {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 90%;
+      max-width: 500px;
+      padding: 30px;
+      border-radius: 20px;
+      background-color: #f5f5f5;
+      color: #111;
+      box-shadow: 0 0 20px rgba(0,0,0,0.2);
+      display: block;
+    }
+
+    #intro button {
+      background-color: #880e4f;
+      color: white;
+      box-shadow: 0 0 10px #880e4f;
+    }
+
+    /* --- Main Content --- */
+    #mainContent {
+      display: none;
+      padding-top: 50px;
+      background: linear-gradient(135deg, #FF6F91, #C2185B, #8B0000);
+      color: #fff5f7;
+      min-height: 100vh;
+    }
+
+    #subline { font-size: 20px; margin-bottom: 15px; color:#fff8f0; display:none; }
+
+    #passwordScreen {
+      margin: 0 auto;
+      padding: 30px;
+      width: 90%;
+      max-width: 500px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 20px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 0 30px rgba(255, 182, 193, 0.4);
+    }
+
+    input {
+      padding: 12px;
+      font-size: 16px;
+      border-radius: 25px;
+      border: none;
+      text-align: center;
+      width: 80%;
+      margin-top: 15px;
+      transition: 0.2s;
+      outline: none;
+    }
+
+    .shake { animation: shake 0.4s; }
+    @keyframes shake {
+      0% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      50% { transform: translateX(8px); }
+      75% { transform: translateX(-8px); }
+      100% { transform: translateX(0); }
+    }
+
+    #unlockBtn { background: #ff4d6d; color: white; box-shadow: 0 0 15px #ff4d6d; }
+    #hintBtn { background: #fff0f5; color: #C2185B; font-size: 14px; }
+    #yes { background: #ff1744; color: white; box-shadow: 0 0 20px #ff1744; display:none; }
+    #yes:hover { transform: scale(1.1); }
+    #no { background: #880e4f; color: white; position: absolute; display:none; z-index: 9999; }
+
+    #letter {
+      max-width: 650px;
+      margin: 50px auto;
+      background: rgba(255,255,255,0.12);
+      padding: 30px;
+      border-radius: 20px;
+      display: none;
+      animation: fadeIn 2s ease-in-out forwards;
+      box-shadow: 0 0 25px rgba(255,182,193,0.3);
+      text-align: left;
+      color: #fff5f7;
+    }
+
+    #secretMessage {
+      max-width: 650px;
+      margin: 20px auto;
+      padding: 20px;
+      border-radius: 15px;
+      background-color: #20c997;
+      color: #fff;
+      display: none;
+      font-style: italic;
+    }
+
+    #tryAgain {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 60px;
+      color: #ff1744;
+      display: none;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 20px;
+      animation: float 6s linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes float {
+      from { transform: translateY(100vh); }
+      to { transform: translateY(-10vh); }
+    }
+
+    /* --- Responsive Design for Mobile --- */
+    @media screen and (max-width: 600px) {
+      body {
+        font-size: 16px;
+      }
+
+      #intro {
+        top: 30%;
+        left: 50%;
+        transform: translate(-50%, -30%);
+      }
+
+      #letter, #secretMessage, #passwordScreen {
+        width: 90%;
+        padding: 20px;
+      }
+
+      button {
+        font-size: 16px;
+        padding: 10px 20px;
+      }
+
+      #typing {
+        font-size: 22px;
+      }
+
+      #subline {
+        font-size: 18px;
+      }
+
+      .heart {
+        font-size: 14px; /* smaller hearts for phones */
+      }
+
+      #no, #yes {
+        width: 120px;
+        font-size: 16px;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+<!-- --- Intro Section --- -->
+<div id="intro">
+  <p>Um… I've got smth to tell you… loves-</p>
+  <p>Please don't get pissed aight aight-? I love you and just you-</p>
+  <button onclick="showPassword()">Next </button>
+</div>
+
+<!-- --- Main Content --- -->
+<div id="mainContent">
+
+  <!-- Password Unlock -->
+  <div id="passwordScreen">
+    <h2>💝 Valentine Access Only 💝</h2>
+    <p>Question: oUR favourite date food 😝</p>
+
+    <input type="password" id="passwordInput" placeholder="Type answer here...">
+    <br>
+    <button id="unlockBtn" onclick="checkPassword()">Unlock My Heart 💘</button>
+    <button id="hintBtn" onclick="showHint()">Hint 👀</button>
+
+    <p id="hintText"></p>
+    <p id="error" style="color:#ffd6e0;"></p>
+  </div>
+
+  <!-- After Unlock -->
+  <h1 id="typing"></h1>
+  <div id="subline">loves with u my life is majama 😉</div>
+
+  <button id="yes" onclick="sayYes()">YES SHLOK 💖</button>
+  <button id="no" onmouseover="moveButton()">No 😢</button>
+
+  <div>
+    <button id="secretBtn" onclick="toggleSecret()">Show Secret Message 💌</button>
+    <div id="secretMessage">
+      🤫 I am secretly actually ur mother’s spy who is being paid to be with u and keep u safe forever…so yeah DONT TELL HER THIS THO ITS A SECRET
+    </div>
+  </div>
+
+  <div id="letter">
+    <h2>💌 A Valentine Letter From Shloks Pokes</h2>
+    <p>
+      Loves I know I'm not the best boyfriend but I wish I cud give u everything u need everything you want...
+      and at times I may be dumb… actually all the time I'm dumb  
+      but the thing is... I love you and babes I'll do anything to keep u smiling and happy hehehehe :))<br><br>
+      loves if it weren't for these boards I had so much planned-<br><br>
+      I will make sure u get soosososooooo many things just always be mine and always love me-<br><br>
+      I love you<br><br>
+      and umm ha most importantly wud u like to give me the honour of being ure valentine?? 😍
+    </p>
+  </div>
+
+</div>
+
+<div id="tryAgain">TRY AGAIN 💘</div>
+
+<script>
+  let noCount = 0;
+  let heartInterval;
+
+  // --- Show Password Screen after Intro ---
+  function showPassword() {
+    document.getElementById("intro").style.display = "none";
+    document.getElementById("mainContent").style.display = "block";
+  }
+
+  // --- Password Validation ---
+  function checkPassword() {
+    const password = document.getElementById("passwordInput").value.toLowerCase();
+    if (password === "karishma") {
+      document.getElementById("passwordScreen").style.display = "none";
+      document.getElementById("subline").style.display = "block";
+      heartInterval = setInterval(() => { generateHeart() }, 2000);
+      document.getElementById("yes").style.display = "inline-block";
+      document.getElementById("no").style.display = "inline-block";
+    } else {
+      document.getElementById("passwordInput").classList.add("shake");
+      setTimeout(() => {
+        document.getElementById("passwordInput").classList.remove("shake");
+      }, 400);
+      document.getElementById("error").innerHTML = "Wrong answer! Try again!";
+    }
+  }
+
+  function showHint() {
+    document.getElementById("hintText").innerHTML = "Hint: green green 😏";
+  }
+
+  // --- Try Again on 5 NOs ---
+  function moveButton() {
+    noCount++;
+    if (noCount === 5) {
+      document.getElementById("tryAgain").style.display = "block";
+      setTimeout(() => {
+        location.reload();
+      }, 3000);
+    }
+  }
+
+  // --- Floating Hearts ---
+  function generateHeart() {
+    let heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+    heart.innerHTML = '❤️';
+    document.body.appendChild(heart);
+    setTimeout(() => {
+      heart.remove();
+    }, 6000);
+  }
+
+  // --- Secret Message ---
+  function toggleSecret() {
+    const secretMessage = document.getElementById("secretMessage");
+    secretMessage.style.display = secretMessage.style.display === "block" ? "none" : "block";
+  }
+
+  // --- Handle Yes Button ---
+  function sayYes() {
+    document.getElementById("letter").style.display = "block";
+  }
+</script>
+
+</body>
+</html>
